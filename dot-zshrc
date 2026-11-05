@@ -1,0 +1,133 @@
+###############################
+#
+# History
+#
+
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+
+# all windows share one history, updated live
+setopt SHARE_HISTORY
+
+# drop older copies of repeated commands
+setopt HIST_IGNORE_ALL_DUPS
+
+# commands starting with a space aren't saved
+setopt HIST_IGNORE_SPACE
+
+# tidy up extra whitespace
+setopt HIST_REDUCE_BLANKS
+
+###############################
+#
+# Key / Command Configuration
+#
+
+# qwerty muscle memory remnants + dvorak
+alias no='ls'
+
+# ensure emacs mode
+bindkey -e
+
+# search partial commands for matches with up and down arrows
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search    # up arrow
+bindkey '^[[B' down-line-or-beginning-search  # down arrow
+bindkey '^[OA' up-line-or-beginning-search    # up arrow inside screen
+bindkey '^[OB' down-line-or-beginning-search  # down arrow inside screen
+
+# smart tab completion
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# better directory handling
+setopt AUTO_CD             # type a directory name to cd into it
+setopt AUTO_PUSHD          # cd remembers where you've been...
+setopt PUSHD_IGNORE_DUPS   # ...without duplicates
+setopt INTERACTIVE_COMMENTS  # allow # comments in commands you type
+
+###############################
+#
+# Command Prompt
+#
+
+autoload -Uz vcs_info add-zsh-hook
+setopt PROMPT_SUBST
+ 
+# stop venv's activate script from adding its own "(venv)" prefix; we draw it ourselves
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+ 
+_folder=$'%{\U1F4C2%2G%}'   # open folder
+_herb=$'%{\U1F33F%2G%}'     # herb (git branch)
+_snake=$'%{\U1F40D%2G%}'    # snake (python env)
+_sparkle=$'%{\U2728%2G%}'   # sparkles (last command ok)
+_boom=$'%{\U1F4A5%2G%}'     # collision (last command failed)
+_arrow=$'\U276F'            # arrow
+
+# display git branch info in prompt
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats       " %F{213}${_herb} %b%f"
+zstyle ':vcs_info:git:*' actionformats " %F{213}${_herb} %b%f %F{203}(%a)%f"
+ 
+# unicorn octopus fox frog t-rex bee butterfly turtle mushroom rainbow planet whale hedgehog snail
+_critters=($'\U1F984' $'\U1F419' $'\U1F98A' $'\U1F438' $'\U1F996' $'\U1F41D' $'\U1F98B'
+           $'\U1F422' $'\U1F344' $'\U1F308' $'\U1FA90' $'\U1F433' $'\U1F994' $'\U1F40C')
+ 
+_whimsy_precmd() {
+    _took=''
+    if [[ -n $_cmd_start ]]; then
+        local elapsed=$(( SECONDS - _cmd_start ))
+        (( elapsed >= 5 )) && _took=" %F{245}${_snail} ${elapsed}s%f"
+        unset _cmd_start
+    fi
+  vcs_info
+  _critter="%{${_critters[RANDOM % $#_critters + 1]}%2G%}"
+ 
+  # python env
+  _venv_msg=''
+  local env=''
+  if [[ -n $VIRTUAL_ENV ]]; then
+    env=${VIRTUAL_ENV:t}
+    [[ $env == (.venv|venv|env|.env) ]] && env=${VIRTUAL_ENV:h:t}
+  fi
+  [[ -n $env ]] && _venv_msg=" %F{220}${_snake} ${env}%f"
+}
+add-zsh-hook precmd _whimsy_precmd
+ 
+PROMPT='${_critter} %F{51}%n%f%F{226}@%f%F{207}%m%f %F{159}${_folder} %1~%f${vcs_info_msg_0_}${_venv_msg}${_took}
+%(?.%F{120}${_sparkle} ${_arrow}%f.%F{203}${_boom} ${_arrow}%f) '
+
+
+
+###############################
+#
+# Stuff for GNU Screen
+#
+
+# name the terminal with whatever process is running in it 
+if [[ -n $STY ]]; then   # only inside screen
+  _screen_title_cmd() { printf '\ek%s\e\\' "${1[(w)1]}" }
+  _screen_title_dir() { printf '\ek%s\e\\' "${(%):-%1~}" }
+  add-zsh-hook preexec _screen_title_cmd
+  add-zsh-hook precmd  _screen_title_dir
+fi
+
+###############################
+#
+# Just for fun
+#
+
+_snail=$'%{\U1F40C%2G%}'    # snail (slow command)
+_timer_preexec() { _cmd_start=$SECONDS }
+add-zsh-hook preexec _timer_preexec
+
+###############################
+#
+# Machine-specific Settings
+#
+
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local

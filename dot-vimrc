@@ -20,6 +20,8 @@ call vundle#begin()
 
 " let Vundle manage Vundle, required
 Plugin 'gmarik/Vundle.vim'
+Plugin 'kien/rainbow_parentheses.vim'
+Plugin 'preservim/nerdcommenter'
 
 " add all your plugins here (note older versions of Vundle
 " used Bundle instead of Plugin)
@@ -63,7 +65,7 @@ set bg=dark
 
 " i like this colorscheme, nice contrast when i'm facing the window in my
 " office with lots of sun coming in
-colorscheme habamax
+colorscheme elflord
 
 " ignore case when searching.  use \C in the search string to do a
 " case-sensitive search
@@ -265,7 +267,7 @@ au Syntax * RainbowParenthesesLoadRound
 au Syntax * RainbowParenthesesLoadSquare
 au Syntax * RainbowParenthesesLoadBraces
 
-execute pathogen#infect()
+"execute pathogen#infect()
 
 " syntastic stuff
 set statusline+=%#warningmsg#
