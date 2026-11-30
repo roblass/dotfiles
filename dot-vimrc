@@ -6,31 +6,22 @@
 " who they came from.
 
 """""""""""
-" Vundle comes first
+" Plugins are all stored in my github dotfiles repo
+"
 """""""""""
-set nocompatible              " required
-filetype off                  " required
 
-" set the runtime path to include Vundle and initialize
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
+set nocompatible
+filetype plugin indent on
+syntax on
 
-" alternatively, pass a path where Vundle should install plugins
-"call vundle#begin('~/some/path/here')
-
-" let Vundle manage Vundle, required
-Plugin 'gmarik/Vundle.vim'
-Plugin 'kien/rainbow_parentheses.vim'
-Plugin 'preservim/nerdcommenter'
-
-" add all your plugins here (note older versions of Vundle
-" used Bundle instead of Plugin)
-
-" ...
-
-" All of your Plugins must be added before the following line
-call vundle#end()            " required
-filetype plugin indent on    " required
+" vim's working files live outside the repo, in ~/.local/state/vim
+for s:dir in ['undo', 'swap', 'backup', 'spell']
+  call mkdir(expand('~/.local/state/vim/' . s:dir), 'p')
+endfor
+set undofile undodir=~/.local/state/vim/undo//
+set directory=~/.local/state/vim/swap//
+set backupdir=~/.local/state/vim/backup//
+set spellfile=~/.local/state/vim/spell/en.utf-8.add
 
 """""""""""
 " General Settings
