@@ -19,6 +19,9 @@ setopt HIST_IGNORE_SPACE
 # tidy up extra whitespace
 setopt HIST_REDUCE_BLANKS
 
+# use vim for everything
+export EDITOR=vim
+
 ###############################
 #
 # Key / Command Configuration

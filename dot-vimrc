@@ -164,6 +164,22 @@ vnoremap <leader>" :s/\"/å/g<cr>gv:s/'/\"/g<cr>gv:s/å/'/g<cr>
 inoremap jk <esc> 
 
 """""""""""
+" Supertab-style completion: Tab after part of a word completes and cycles
+" Tab at the start of a line or after a space inserts a real Tab.
+"""""""""""
+function! s:TabComplete() abort
+  if pumvisible() || strpart(getline('.'), 0, col('.') - 1) =~ '\k$'
+    return "\<C-p>"
+  endif
+  return "\<Tab>"
+endfunction
+inoremap <expr> <Tab>   <SID>TabComplete()
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-n>" : "\<S-Tab>"
+
+" search only open buffers, not #included files and tags (faster)
+set complete=.,w,b,u
+
+"""""""""""
 " Appearance
 "
 """""""""""
