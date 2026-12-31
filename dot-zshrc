@@ -7,6 +7,11 @@ HISTFILE=~/.zsh_history
 HISTSIZE=100000
 SAVEHIST=100000
 
+###############################
+#
+# Environment Settings
+#
+
 # all windows share one history, updated live
 setopt SHARE_HISTORY
 
