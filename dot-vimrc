@@ -119,6 +119,9 @@ set incsearch
 " paren matching
 set sm
 
+" Use the system clipboard for all yank/delete/paste operations
+set clipboard^=unnamed,unnamedplus
+
 """""""""""
 " Remapping keys
 "
