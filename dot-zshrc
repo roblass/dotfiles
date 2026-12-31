@@ -22,13 +22,16 @@ setopt HIST_REDUCE_BLANKS
 # use vim for everything
 export EDITOR=vim
 
+# OpenBSD doesn't set a locale, and the prompt emoji need UTF-8
+[[ -z $LC_ALL$LC_CTYPE$LANG ]] && export LC_CTYPE=en_US.UTF-8
+
 ###############################
 #
 # Key / Command Configuration
 #
 
 # qwerty muscle memory remnants + dvorak
-alias no='ls'
+alias no='ls --color'
 
 # ensure emacs mode
 bindkey -e
